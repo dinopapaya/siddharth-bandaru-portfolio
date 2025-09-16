@@ -1,103 +1,144 @@
-import Image from "next/image";
+// src/app/page.tsx
+type Project = {
+  title: string;
+  blurb: string;
+  stack: string[];
+  code: string;
+};
 
-export default function Home() {
+const PROFILE = {
+  name: "Siddharth Bandaru",
+  title: "Computer Science @ University of Florida",
+  tagline: "Building AI/ML systems, full-stack apps, and clean developer tools.",
+  email: "siddharthbandaru9@gmail.com",
+  phone: "+1 904 404 6652",
+  github: "https://github.com/dinopapaya",
+  linkedin: "https://www.linkedin.com/in/siddharth-bandaru-676048321/",
+  resumeUrl: "/Siddharth_Bandaru_Resume.pdf",
+};
+
+const PROJECTS: Project[] = [
+  {
+    title: "JobFit — Resume ↔ JD Matcher",
+    blurb:
+      "Embedding-powered matcher that scores resume ↔ job description alignment and surfaces skill gaps.",
+    stack: ["Python", "FastAPI", "Transformers", "FAISS/pgvector", "React"],
+  code: "https://github.com/dinopapaya/jobfit",
+  },
+  {
+    title: "Minesweeper (C++)",
+    blurb:
+      "Classic CLI Minesweeper with flood-fill reveal, win detection, and leaderboard.",
+    stack: ["C++14"],
+    code: "https://github.com/dinopapaya/minesweeper",
+  },
+];
+
+function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <span className="inline-block rounded-full border px-2 py-1 text-[11px] leading-none">
+      {children}
+    </span>
+  );
+}
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+function ButtonLink({
+  href,
+  children,
+  variant = "outline",
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: "outline" | "solid";
+}) {
+  const base =
+    "inline-block rounded-xl px-4 py-2 text-sm transition";
+  const styles =
+    variant === "solid"
+      ? "bg-gray-900 text-white hover:opacity-90"
+      : "border hover:bg-gray-100";
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={`${base} ${styles}`}>
+      {children}
+    </a>
+  );
+}
+
+export default function Page() {
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-white to-gray-50 text-gray-900">
+      {/* Hero */}
+      <section className="mx-auto max-w-5xl px-6 pt-16 pb-10 text-center">
+        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight">
+          {PROFILE.name}
+        </h1>
+        <p className="mt-3 text-xl font-medium">{PROFILE.title}</p>
+        <p className="mx-auto mt-3 max-w-2xl text-gray-700">{PROFILE.tagline}</p>
+
+        <div className="mt-4 text-base text-gray-700">
+          <div className="mx-auto flex max-w-md items-center justify-center gap-8 text-left sm:max-w-xl">
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-medium text-gray-500">Email:</span>
+              <a className="underline text-sm text-gray-700" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-medium text-gray-500">Phone:</span>
+              <a className="underline text-sm text-gray-700" href={`tel:${PROFILE.phone}`}>{PROFILE.phone}</a>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <ButtonLink href={PROFILE.github}>
+            <span className="text-base">GitHub</span>
+          </ButtonLink>
+          <ButtonLink href={PROFILE.linkedin}>
+            <span className="text-base">LinkedIn</span>
+          </ButtonLink>
+          <ButtonLink href={PROFILE.resumeUrl} variant="solid">
+            <span className="text-base">Resume</span>
+          </ButtonLink>
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section className="mx-auto max-w-5xl px-6 pb-16">
+        <h2 className="mb-6 text-2xl font-bold">Featured Projects</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {PROJECTS.map((p) => (
+            <article
+              key={p.title}
+              className="rounded-2xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold">{p.title}</h3>
+                  <p className="mt-1 text-sm text-gray-600">{p.blurb}</p>
+                </div>
+                <a
+                  href={p.code}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 text-sm underline"
+                >
+                  Code
+                </a>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {p.stack.map((s) => (
+                  <Badge key={s}>{s}</Badge>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="py-8 text-center text-xs text-gray-500">
+        © {new Date().getFullYear()} {PROFILE.name}
       </footer>
-    </div>
+    </main>
   );
 }
